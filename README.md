@@ -1,14 +1,18 @@
 # ISM to MITRE ATT&CK Mapping
 
 A control-to-technique mapping between the Australian Signals Directorate (ASD) **Information Security Manual (ISM)** — June 2026 release — and the **MITRE ATT&CK Enterprise Matrix v16**.
+This crosswalk aims to bridge the gap between cyber assurance teams, CTI and SOC by utilising the taxonomy provided by MITRE ATT&CK.
+Claude was used in the production of the data analysis within the Companion Guide, this README, but not the mapping. That was peformed manually over about 2-3 months worth of weekends.
 
-Published by [Strategic Cyber](https://strategic-cyber.com.au) under [CC BY-NC-SA 4.0](LICENSE).
+See [here](https://attack.mitre.org/resources/) to learn more about ATT&CK.
+
+Published by Nick Kelly under [CC BY-NC-SA 4.0](LICENSE).
 
 ---
 
 ## What this is
 
-This workbook expresses every ISM control as a relationship chain:
+This workbook expresses every ISM control as a relationship chain to the ATT&CK techniques I've assessed the control mitigates. NOTE: There are many sub-techniques a control may mitigate.
 
 ```
 ISM Control → implements/supports → ATT&CK Mitigation → mitigates → ATT&CK Technique → belongs to → ATT&CK Tactic
@@ -34,15 +38,15 @@ That means it can answer two questions:
 
 - Covers **ISM controls only** — Essential Eight maturity levels, PSPF obligations, and agency-specific security plans are out of scope.
 - Uses the **ATT&CK Enterprise Matrix**; ICS, Mobile, and Cloud matrices are not included.
-- Mappings reflect **adversary-facing** controls. Controls that are purely administrative or physical are marked as having no applicable ATT&CK mapping — this is expected, not a data gap (see [Key findings](#key-findings) below).
+- Mappings reflect **adversary-facing** controls. Controls that are purely administrative or physical are marked as having no applicable ATT&CK mapping. Most people (I think) would agree this is expected, not a data gap (see [Key findings](#key-findings) below).
 - **Sub-techniques** are used wherever control specificity supports it (e.g. `T1110.002` Password Cracking rather than the parent `T1110` Brute Force).
 
 ## Who this is for
 
-- IRAP assessors preparing threat coverage analysis for system authorisations
-- System owners and CISOs wanting to understand residual adversary technique exposure
+- Assessors preparing threat coverage analysis for system authorisations
+- CISOs wanting to understand residual adversary technique exposure based on risk accepted controls
+- Assessing controls likely to have the most impact in context of an organisations risk profile
 - Security architects mapping control baselines to threat models
-- Analysts maintaining or extending the mapping as new ISM releases are published
 
 ## File structure
 
